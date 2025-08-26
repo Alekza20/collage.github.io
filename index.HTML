@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De la Intención a la Controversia</title>
+    <!-- Incluimos Tailwind CSS para un diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Importamos las fuentes Inter y Montserrat desde Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Clase para aplicar la fuente Montserrat a los títulos */
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Clase CSS para el patrón de hamburguesas, ahora con el fondo amarillo claro */
+        .burger-pattern {
+            background-color: #E5BF3B;
+            background-image: url("https://i.pinimg.com/1200x/7c/59/8a/7c598a6acd01ff1bbc6df2188d1e2090.jpg");
+            background-repeat: repeat;
+            background-size: 250px; /* Ajusta el tamaño de cada imagen en el patrón */
+        }
+        
+        /* Nueva clase CSS para el patrón de Pepsi */
+        .pepsi-pattern {
+            background-color: #152154;
+            background-image: url("https://i.pinimg.com/originals/f4/a4/17/f4a417180d68b0c7c5d2a6b8fbbf5dfd.jpg");
+            background-repeat: repeat;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Nueva clase CSS para el patrón de Aguardiente Antioqueño */
+        .aguardiente-pattern {
+            background-color: #E31E24;
+            background-image: url("https://img.freepik.com/vector-gratis/bandera-feminista-acuarela_23-2148888747.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<!-- Fondo general con el color #F9FAFB -->
+<body class="bg-[#F9FAFB] flex flex-col items-center justify-center min-h-screen p-4">
+
+    <!-- Contenedor principal con estilo de tarjeta, bordes y sombra -->
+    <div class="bg-white p-8 rounded-lg shadow-sm max-w-2xl w-full text-center border border-[#E5E7EB] mb-6">
+        <!-- Título principal centrado en color #111827 con la nueva fuente -->
+        <h1 class="text-3xl font-bold mb-6 text-[#111827] title-font">De la Intención a la Controversia</h1>
+
+        <!-- Lista de los productos que ahora funcionan como botones, alineados horizontalmente con flexbox -->
+        <ul class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+            <!-- Pepsi con fondo #E0F2FE y texto #1D4ED8, ahora centrado -->
+            <li class="p-3 bg-[#E0F2FE] text-[#1D4ED8] rounded-md font-semibold cursor-pointer hover:bg-blue-200 transition-colors duration-200 flex-1 flex items-center justify-center" data-brand="pepsi">
+                Pepsi
+            </li>
+            <!-- Burger King con fondo #FEF9C3 y texto #B45309, ahora centrado -->
+            <li class="p-3 bg-[#FEF9C3] text-[#B45309] rounded-md font-semibold cursor-pointer hover:bg-yellow-200 transition-colors duration-200 flex-1 flex items-center justify-center" data-brand="burgerking">
+                Burger King
+            </li>
+            <!-- Aguardiente Antioqueño con fondo #FEE2E2 y texto #B91C1C, ahora centrado -->
+            <li class="p-3 bg-[#FEE2E2] text-[#B91C1C] rounded-md font-semibold cursor-pointer hover:bg-red-200 transition-colors duration-200 flex-1 flex items-center justify-center" data-brand="aguardiente">
+                Aguardiente Antioqueño
+            </li>
+        </ul>
+    </div>
+
+    <!-- Contenedor para mostrar la interfaz de cada marca -->
+    <div id="content-display" class="p-8 rounded-lg shadow-sm max-w-2xl w-full border border-[#E5E7EB] text-center" style="display: none;">
+        <!-- El contenido se generará aquí con JavaScript -->
+    </div>
+
+    <script>
+        // Obtenemos todos los elementos de la lista
+        const brandItems = document.querySelectorAll('li[data-brand]');
+        // Obtenemos el contenedor donde se mostrará el contenido
+        const contentDisplay = document.getElementById('content-display');
+
+        // Definimos los colores de fondo para cada marca
+        const brandBackgrounds = {
+            pepsi: "pepsi-pattern",
+            burgerking: "burger-pattern",
+            aguardiente: "aguardiente-pattern"
+        };
+
+        // Definimos el contenido para cada marca
+        const brandContent = {
+            pepsi: {
+                html: `
+                    <div class="pepsi-pattern p-8 rounded-lg">
+                        <!-- Encabezado principal del contenido de Pepsi con la nueva fuente -->
+                        <h2 class="text-3xl font-bold mb-6 text-white text-center title-font">Pepsi y el anuncio que generó indignación</h2>
+                        <!-- Cuadro grande de fondo blanco que contiene todo el texto y las imágenes -->
+                        <div class="bg-white p-8 rounded-lg shadow-sm border border-[#E5E7EB] text-left">
+                            <div class="space-y-8">
+                                <!-- Primer bloque: Párrafo a la izquierda, imagen a la derecha -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <div class="flex-1">
+                                        <p class="text-gray-600">En abril de 2017, Pepsi lanzó un anuncio protagonizado por Kendall Jenner. El objetivo del emisor (Pepsi) era posicionarse como una marca con conciencia social, utilizando frases como “Live Bolder” y “Live For Now”, con el mensaje de que los jóvenes apasionados pueden generar cambios sociales.</p>
+                                    </div>
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md">
+                                        <!-- Imagen 1: Logotipo de Pepsi -->
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Pepsi_logo_2014.svg/1509px-Pepsi_logo_2014.svg.png" alt="Logotipo de Pepsi" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                </div>
+                                <!-- Segundo bloque: Párrafo a la derecha, imagen a la izquierda -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <div class="flex-1 order-1 sm:order-2">
+                                        <p class="text-gray-600 text-right">Sin embargo, el problema surgió al codificar el mensaje. El anuncio mostraba a una celebridad entregando una Pepsi a un policía, lo que, según el comercial, era suficiente para poner fin a un conflicto entre manifestantes y policías.</p>
+                                    </div>
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md order-2 sm:order-1">
+                                        <!-- Imagen 2: Escena del anuncio de Pepsi con el policía -->
+                                        <img src="https://www.clarin.com/2017/04/05/B12ErTG6g_340x340.jpg" alt="Escena del anuncio de Pepsi con Kendall Jenner y el policía" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                </div>
+                                <!-- Tercer bloque: Párrafo a la izquierda, imagen a la derecha -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <div class="flex-1">
+                                        <p class="text-gray-600">El anuncio tocó de forma superficial un tema complejo y delicado, teniendo en cuenta que, durante este periodo, se habían realizado protestas por la absolución de George Zimmerman, quien había matado a Trayvon Martin, un adolescente afroamericano desarmado.</p>
+                                    </div>
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md">
+                                        <!-- Imagen 3: Foto de Kendall Jenner en el anuncio -->
+                                        <img src="https://i.insider.com/58e6489a8af57819568b5c1c?width=1200&format=jpeg" alt="Kendall Jenner con una lata de Pepsi en medio de una multitud de manifestantes" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                </div>
+                                <!-- Cuarto bloque: Párrafo a la derecha, imagen a la izquierda -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <div class="flex-1 order-1 sm:order-2">
+                                        <p class="text-gray-600 text-right">Por esta razón, el público (receptor) decodificó el mensaje como insensible, al minimizar las luchas reales por los derechos civiles y la violencia policial contra las comunidades afroamericanas.</p>
+                                    </div>
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md order-2 sm:order-1">
+                                        <!-- Imagen 4: Foto de protesta -->
+                                        <img src="https://f4.bcbits.com/img/a3665937714_10.jpg" alt="Protestas que reflejan la temática del anuncio de Pepsi" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                </div>
+                                <!-- Quinto bloque: Párrafo a la izquierda, imagen a la derecha -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <div class="flex-1">
+                                        <p class="text-gray-600">Como resultado, el comercial recibió una retroalimentación negativa y fue retirado por la marca, que luego pidió disculpas públicas.</p>
+                                    </div>
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md">
+                                        <!-- Imagen 5: Foto de protesta -->
+                                        <img src="https://no-ficcion.com/wp-content/uploads/2020/06/1-scaled.jpeg" alt="Gente protestando" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            burgerking: {
+                // Contenido detallado de Burger King con imágenes
+                html: `
+                    <div class="burger-pattern p-8 rounded-lg">
+                        <!-- Encabezado principal con la nueva fuente -->
+                        <h2 class="text-3xl font-bold mb-2 text-[#B45309] title-font">El tuit de Burger King que salió mal</h2>
+                        <!-- Subtítulo en cursiva -->
+                        <p class="text-black text-base italic text-center mb-6">En 2021, durante el Día Internacional de la Mujer, Burger King publicó un tuit que decía: “Las mujeres pertenecen a la cocina”.</p>
+                        <!-- Cuadro grande de fondo blanco -->
+                        <div class="bg-white p-8 rounded-lg shadow-sm border border-[#E5E7EB] text-left">
+                            <div class="space-y-8">
+                                <!-- Primer bloque: Párrafo a la izquierda, imagen a la derecha -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <div class="flex-1">
+                                        <p class="text-gray-600">Como emisor, la marca quería difundir un mensaje que llamara la atención sobre el hecho de que solo el 20 % de los chefs son mujeres. Su intención era anunciar una beca de cocina para sus empleadas, buscando empoderarlas y ofrecerles la oportunidad de desarrollar una carrera en el sector gastronómico.</p>
+                                    </div>
+                                    <!-- Imagen 1 -->
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md">
+                                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXaVWGaRcq120sVM15ZzgeC7nXxf5RgSH4jQ&s" alt="Imagen del tuit original de Burger King que generó la controversia" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                </div>
+
+                                <!-- Segundo bloque: Imagen a la izquierda, párrafo a la derecha -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <!-- Imagen 2 -->
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md order-2 sm:order-1">
+                                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpcARAdPhVA6Cndt7j9WCqqMnmP-R24StkcQ&s" alt="Imagen de chefs mujeres en la cocina, ilustrando el mensaje de empoderamiento" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                    <div class="flex-1 order-1 sm:order-2">
+                                        <p class="text-gray-600 text-right">Sin embargo, el problema surgió en el proceso de codificación. Al resumir un mensaje tan estructurado en una sola frase, sin contexto suficiente en el primer tuit, y compartirlo a través de redes sociales (su dispositivo de transmisión), la campaña falló en su propósito comunicativo.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Tercer bloque: Párrafo a la izquierda, imagen a la derecha -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <div class="flex-1">
+                                        <p class="text-gray-600">Al llegar al receptor, el mensaje fue decodificado con una connotación machista, ya que muchos usuarios lo interpretaron como un comentario sexista, sin saber que se trataba de una campaña para promover la igualdad de género en el sector gastronómico.</p>
+                                    </div>
+                                    <!-- Imagen 3 -->
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md">
+                                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSf4foFHE2Br4g4piGVKaxWo9Slu68UjeoJcA&s" alt="Imagen de un hombre cocinando en una cocina profesional" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                </div>
+
+                                <!-- Cuarto bloque: Imagen a la izquierda, párrafo a la derecha -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <!-- Imagen 4 -->
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md order-2 sm:order-1">
+                                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSs0151p7Ri95TqqBF_tjkfmac2OZSp_gY8g&s" alt="Imagen de un grupo de personas debatiendo, representando la opinión pública" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                    <div class="flex-1 order-1 sm:order-2">
+                                        <p class="text-gray-600 text-right">Esto generó una retroalimentación negativa por parte del público, y la opinión pública se volvió en contra de la marca.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            aguardiente: {
+                html: `
+                    <div class="aguardiente-pattern p-8 rounded-lg">
+                        <!-- Encabezado principal del contenido de Aguardiente con la nueva fuente -->
+                        <h2 class="text-3xl font-bold mb-6 text-center text-white title-font">Aguardiente Antioqueño y la polémica por purplewashing</h2>
+                        <!-- Cuadro grande de fondo blanco que contiene todo el texto y las imágenes -->
+                        <div class="bg-white p-8 rounded-lg shadow-sm border border-[#E5E7EB] text-left">
+                            <div class="space-y-8">
+                                <!-- Primer bloque: Párrafo a la izquierda, imagen a la derecha -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <div class="flex-1">
+                                        <p class="text-gray-600">Aguardiente Antioqueño lanzó al mercado una edición especial de botellas moradas con frases alusivas al Día de la Mujer. El objetivo del emisor era reafirmar su compromiso con la igualdad, el respeto y la construcción de un mundo donde la seguridad y la dignidad sean para todas.</p>
+                                    </div>
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md">
+                                        <img src="https://thumbs.dreamstime.com/b/c%C3%BAcuta-colombia-mar-aguardiente-antioqueno-y-limas-de-limon-c%C3%BAcuta-colombia-mar-delicioso-y-helado-aguardiente-antioqueno-con-201557603.jpg" alt="Botella de Aguardiente Antioqueño de edición especial" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                </div>
+                                <!-- Segundo bloque: Párrafo a la derecha, imagen a la izquierda -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <div class="flex-1 order-1 sm:order-2">
+                                        <p class="text-gray-600 text-right">El mensaje se difundió por redes sociales y, aunque la intención era resaltar el valor de la mujer para generar una reacción positiva en el Día de la Mujer, la mala codificación hizo que muchos lo interpretaran de forma negativa, ya que no se tuvieron en cuenta las contradicciones entre el producto y el contexto.</p>
+                                    </div>
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md order-2 sm:order-1">
+                                        <img src="https://pbs.twimg.com/media/GlJmPK8XwAAk0ub.jpg:large" alt="Imagen de la campaña de Aguardiente Antioqueño" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                </div>
+                                <!-- Tercer bloque: Párrafo a la izquierda, imagen a la derecha -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <div class="flex-1">
+                                        <p class="text-gray-600">Muchos usuarios decodificaron el mensaje como oportunista e insensible, al considerar que el consumo de alcohol está estrechamente relacionado con la violencia intrafamiliar, uno de los principales problemas que enfrentan muchas mujeres.</p>
+                                    </div>
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md">
+                                        <img src="https://pbs.twimg.com/media/GlXI20zXQAEmKNk.jpg:large" alt="Botellas moradas de Aguardiente Antioqueño" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                </div>
+                                <!-- Cuarto bloque: Párrafo a la derecha, imagen a la izquierda -->
+                                <div class="flex flex-col sm:flex-row items-start space-y-4 sm:space-y-0 sm:space-x-4">
+                                    <div class="flex-1 order-1 sm:order-2">
+                                        <p class="text-gray-600 text-right">El producto recibió una retroalimentación negativa, en donde se acusaba a la marca de purplewashing, es decir, de utilizar una fecha conmemorativa como el Día de la Mujer únicamente para fines comerciales, sin un verdadero compromiso con la causa.</p>
+                                    </div>
+                                    <div class="flex-shrink-0 w-full sm:w-1/3 rounded-md order-2 sm:order-1">
+                                        <img src="https://addonmall.com/assets/uploads/2023/03/purple-washing-1-1024x1024.png" alt="Concepto de Purplewashing" class="w-full h-full object-contain rounded-md">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // Añadimos un 'event listener' a cada elemento de la lista
+        brandItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Obtenemos la marca del atributo de datos
+                const brand = item.getAttribute('data-brand');
+                const content = brandContent[brand];
+                const backgroundColor = brandBackgrounds[brand] || 'bg-white';
+
+                if (content) {
+                    // Quitamos todas las clases de fondo anteriores
+                    contentDisplay.classList.remove(...Object.values(brandBackgrounds));
+                    contentDisplay.classList.remove("bg-white");
+                    
+                    // Solo si la marca es Burger King, el fondo del contenedor principal es el patrón
+                    if (brand === "burgerking") {
+                        contentDisplay.classList.add("burger-pattern");
+                    } else {
+                        contentDisplay.classList.add(backgroundColor);
+                    }
+
+                    // Si el contenido tiene una propiedad 'html', la usamos directamente
+                    if (content.html) {
+                        contentDisplay.innerHTML = content.html;
+                        contentDisplay.style.display = 'block';
+                    } else {
+                        // De lo contrario, usamos el formato simple de título y texto
+                        contentDisplay.innerHTML = `
+                            <h2 class="text-2xl font-bold mb-4 ${content.color}">${content.title}</h2>
+                            <div class="text-gray-600 text-left">${content.text}</div>
+                        `;
+                        contentDisplay.style.display = 'block';
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
